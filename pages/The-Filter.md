@@ -21,16 +21,14 @@ Words like `and`, `with`, `the`, `show`, `find` are ignored, so `show me videos 
 
 ## The drawer
 
-The default filter face, a sheet over the right of the map, writes the same filter from controls: It belongs to the map: switch to Insights, Statistics or Changes and it puts itself away, then comes back when you return, with the filter still applied. Pressing Filter or Ctrl+F from another view takes you to the map.
+The filter drawer, a sheet over the right of the map, writes the same filter from controls, and shows the shape of the scan before you filter anything. It belongs to the map: switch to Insights, Statistics or Changes and it puts itself away, then comes back when you return, with the filter still applied. Pressing Filter or Ctrl+F from another view takes you to the map.
 
-- **Type**: a stacked bar of how the scan divides between file types, then one tile per type with its size; pick any number.
-- **Larger than**, **Smaller than**, **Not modified for**: scales with seven ticks each; click a tick and the span lights up.
+- **Size of each file**: a small chart of how the scan's bytes spread over file sizes, from under 1 KB to over 100 GB, so you see where the data sits. Drag the two handles under it to keep a range; the bars inside it stay lit. The heading says what is picked, such as "100 MB to 10 GB".
+- **Last changed**: the same for how long ago files were changed, from this month on the left to five years and more on the right. Pull the left handle in for files left alone for a while, the right one for recent ones.
+- **Type**: the file types as a list, largest first, each with a bar and its size. Tick any number. The list shows the largest eight; **Show more types** opens the rest.
+- With the keyboard, Left and Right move a chart's lower handle and Shift with them the upper one.
 - **Show**: everything, files only, or folders only.
 - **Quick filters**: Large files (`>1GB is:file`), Big videos (`type:video >500MB`), Installers & archives (`type:archives,programs >100MB`), Untouched for 2 years, Big and old (`>500MB older than 1 year is:file`), Recently changed (`newer than 1 week is:file`).
-
-Settings › Map › Filter layout swaps the drawer for a **rail** under the row of tabs, one pill per condition, for people who want the whole map visible while they filter.
-
-<p align="center"><img src="images/filter-rail.png" width="900" alt="The rail layout: one pill per condition under the row of tabs"></p>
 
 ## Acting on the matches
 

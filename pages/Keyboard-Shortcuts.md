@@ -39,7 +39,7 @@ About › **Keyboard shortcuts** (or F1 › Shortcuts) draws this list on your o
 | U | Physical or Uniform map |
 | G | Show or hide free space |
 | B | Switch between the map, the tree, Insights, Statistics and Changes |
-| L | Drives and largest items panel |
+| L | Drives and notes panel |
 
 ## Scans and windows
 

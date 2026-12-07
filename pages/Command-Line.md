@@ -8,9 +8,12 @@
 | `SpaceSharp.exe scan.sharpmap` | Opens a saved scan |
 | `SpaceSharp.exe --open scan.sharpmap` | The same, explicit |
 | `SpaceSharp.exe --compare old.sharpmap D:\` | Scans `D:\` and compares it with a saved scan, opening the Changes view |
+| `SpaceSharp.exe --no-elevate` | Starts without asking for administrator rights; drives are then read folder by folder |
 | `SpaceSharp.exe --help` | Prints this list (`-h` and `/?` work too) |
 
 **One window.** SpaceSharp runs one instance per session. A second launch hands its arguments to the running window over a local named pipe and exits, so `SpaceSharp.exe D:\` from Explorer's right-click entry or a script scans in the window you already have open.
+
+**Administrator.** On Windows every start asks for administrator permission first, also a start from Explorer's right-click entry or a script, unless `--no-elevate` is given ([Getting started](Getting-Started)).
 
 **The Explorer entry.** Settings › General › "Scan with SpaceSharp" in Explorer adds the command to the right-click menu of folders, drives and the folder background, for the current user only.
 

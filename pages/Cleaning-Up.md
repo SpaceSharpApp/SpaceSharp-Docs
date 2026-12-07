@@ -42,7 +42,7 @@ Use it for that. For anything a Recycle Bin can hold, use the Recycle Bin.
 - Touch `hiberfil.sys`, `pagefile.sys` or `swapfile.sys`. Safe to clear explains how to free them with `powercfg` and the paging settings instead.
 - Delete anything it found on its own. Safe to clear, the duplicate finder and the empty folder list only *suggest*; nothing moves until you tick and press.
 - Tick a program's folder for you. The empty folder list hides the folders inside Windows, Program Files, ProgramData, AppData and game folders by default, and warns when you tick one.
-- Run as administrator for deleting. The elevated helper exists only to read the file table and exits as soon as it has.
+- Delete a file Windows itself needs. The app runs as administrator, so Windows would let it; the list of protected system files is what stops it.
 
 ## Good habits
 

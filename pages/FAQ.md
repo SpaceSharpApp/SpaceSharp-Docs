@@ -2,13 +2,13 @@
 
 No telemetry, no accounts, no network use except the update check, which only asks GitHub for the latest release and only when you installed with Setup or the MSI. The source is public, and [Privacy and security](Privacy-and-Security) says exactly what the app reads, writes and deletes.
 
-## Why does the fast scan ask for administrator permission?
+## Why does SpaceSharp ask for administrator permission when it starts?
 
-Reading the NTFS file table means opening the drive itself rather than its folders, and Windows only allows that for administrators. SpaceSharp asks once through the normal Windows prompt, a small elevated helper reads the table and hands the map back, and the helper exits. The window you work in never runs elevated. Say no and the folder walk runs instead, which takes longer and needs no rights.
+Reading the NTFS file table means opening the drive itself rather than its folders, and Windows only allows that for administrators. SpaceSharp therefore runs as administrator, and Windows asks once, as the app starts. Say no and the app starts anyway and walks the folders instead, which takes longer and cannot read the folders Windows protects.
 
 ## Why did my scan not use the fast scan?
 
-The file table scan needs three things: an NTFS drive, a whole drive (not a folder), and the administrator prompt answered yes. Anything else, including external drives formatted exFAT or FAT32, network shares and folders, uses the folder walk. The status bar and the scanning card say which one ran. A file-table scan that hits a table it cannot follow safely also falls back to the walk rather than guess.
+The file table scan needs four things: an NTFS drive, a whole drive (not a folder), the administrator prompt at startup answered yes, and **Settings › Scanning › Fast NTFS scan** left on. Anything else, including external drives formatted exFAT or FAT32, network shares and folders, uses the folder walk. The status bar and the scanning card say which one ran. A file-table scan that hits a table it cannot follow safely also falls back to the walk rather than guess.
 
 ## Why is the total different from Explorer?
 
@@ -32,7 +32,7 @@ Yes. A folder nested inside itself hundreds of levels deep, the kind a bad extra
 
 ## Where do the saved scans go, and can I turn that off?
 
-`%LocalAppData%\SpaceSharp\scans`, one file per drive or folder plus the previous one for comparison. Settings › Behavior › Keep saved scans for sets how long automatic saves are kept and has Delete all saved scans. The app starts on the start screen, where the last scan is one click away; it never opens a map by itself.
+`%LocalAppData%\SpaceSharp\scans`, one file per drive or folder plus the previous one for comparison, and up to 22 older ones in an `older` folder for the Changes timeline. Settings › Behavior › Keep saved scans for sets how long automatic saves are kept and has Delete all saved scans. The app starts on the start screen, where the last scan is one click away; it never opens a map by itself.
 
 ## How much memory does it use?
 

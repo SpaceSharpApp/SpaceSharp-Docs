@@ -40,7 +40,7 @@ The row under the toolbar holds the open scans as tabs and, at its end, the size
 On the left; **L** or the panel button hides and shows it, and its edge drags to set its width.
 
 - **Drives**: every drive with a tile that is the SpaceSharp cube in the color of its kind (amber NVMe, green SSD, grey spinning disk, blue removable, purple network, teal optical). The small cube inside grows with how full the drive is, as a hint; the bar under the name is the exact reading. From 85% used the bar and the small cube turn orange and from 92% red, and the free figure beside the name turns with them; no kind is orange or red, so those two always mean nearly full. Beside it: the letter and label with the free space, and under them how much is used of how much and the kind with the icon Windows uses for it. The small partitions the system keeps for itself (System Reserved, EFI, Recovery) are not listed even when they have a drive letter. Before a scan the list takes the whole panel. Click one to scan it. The line under the list drags to give the list more or less room. While a scan is open this list is **Scans** instead: your saved scans, which open with a click and without scanning; see [Saved Scans and the Start Screen](Saved-Scans-and-the-Start-Screen).
-- **Largest items**: a **Files / Folders / Types** switch, then the top of each. Before a scan the section is hidden and the drive list has the whole panel. Click a row to go to it on the map; hover for its path. The **Share** column shows each item's share of the scan.
+- **Notes**: what you have written down about folders and files on this drive, described in [Notes](Notes). Before a scan, and for a scan with no notes, the section is hidden and the drive list has the whole panel.
 
 ## The three views
 
@@ -58,6 +58,10 @@ The menu shows only the rows that apply to what you clicked. At the top, the ite
 - **Move to Recycle Bin** (Del), on its own at the foot.
 
 Up one folder, Show whole map and Close the scan left the menu; the toolbar, Backspace, Home and Ctrl+W do those.
+
+## The title bar
+
+SpaceSharp draws its own title bar on every window: the logo, the window's title, and Minimize, Maximize and Close in the app's own icons. It behaves like the one Windows draws. Drag it to move the window or snap it to a screen edge, double-click it to maximize, and resize from the window's edges. A dialog has Close alone.
 
 ## The status bar
 

@@ -1,4 +1,4 @@
-The short version: SpaceSharp reads metadata about your files, writes a few files under your own profile, deletes files to the Recycle Bin (empty folders and Delete permanently excepted, both after a dialog that says so), and talks to the network only to check for updates. [SECURITY.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/SECURITY.md) in the repository is the authoritative statement and says how to report a vulnerability privately.
+The short version: SpaceSharp reads metadata about your files, writes a few files under your own profile, deletes files to the Recycle Bin (empty folders and Delete permanently excepted, both after a dialog that says so), and talks to the network only to check for updates. [SECURITY.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/.github/SECURITY.md) in the repository is the authoritative statement and says how to report a vulnerability privately.
 
 ## Reading
 
@@ -10,7 +10,7 @@ A [supporter key](Supporter-Edition) is checked on your PC against a public key 
 
 ## Administrator rights
 
-The main window never runs elevated. For the fast scan it starts a second copy of its own exe through the normal Windows prompt; that copy reads the file table, hands the tree back over a local pipe and exits. Decline the prompt and the folder walk runs with your normal rights.
+On Windows SpaceSharp runs as administrator, and Windows asks for permission as it starts. The rights are what the fast scan needs to read a drive's file table. Everything the app does for you then has them too: a delete reaches files Windows would otherwise refuse, and a file opened from the map opens as administrator. Decline the prompt, or start the app with `--no-elevate`, and it runs with your normal rights and walks folders.
 
 ## Writing
 
@@ -19,7 +19,7 @@ Only under your own profile:
 | Where | What |
 |---|---|
 | `%AppData%\SpaceSharp\settings.json` | Settings |
-| `%LocalAppData%\SpaceSharp\scans` | The last scan of each drive or folder and the one before it, as gzip-compressed `.sharpmap` files: full paths, sizes, dates and attributes, never contents |
+| `%LocalAppData%\SpaceSharp\scans` | The last scan of each drive or folder, the one before it, and up to 22 older ones in an `older` folder, as gzip-compressed `.sharpmap` files: full paths, sizes, dates and attributes, never contents. Next to each is a small `.history` text file with one line per scan: the time, the used and free space and the file count, and no names |
 | `%LocalAppData%\SpaceSharp\palettes` | Custom palettes |
 | `%LocalAppData%\SpaceSharp\achievements.json` | Which achievements you have and when, and the counters a few of them need |
 | `%LocalAppData%\SpaceSharp\logs` | Crash logs (the last twenty), written only on an unexpected error: the exception, stack traces, the version, the Windows version and the install kind |

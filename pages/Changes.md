@@ -1,6 +1,21 @@
 <p align="center"><img src="images/shot-changes.png" width="900" alt="The Changes view"></p>
 
-Every scan is saved, and the next scan of the same place is compared with it. **Changes**, the third view next to Map and Insights, lays the two out as a folder table. **B** cycles the views while a scan is compared.
+Every scan is saved, and the next scan of the same place is compared with it. **Changes**, the third view next to Map and Insights, opens with a summary of what happened between the two and keeps the full folder table one click away. **B** cycles the views while a scan is compared.
+
+## The summary
+
+The view opens on **Summary**.
+
+- **One sentence**: "C: is 2.46 GB fuller than 14 hours ago", or emptier, or the same size. Under it, how much came in, how much went out, and how many files did not change.
+- **The timeline**: how full the drive was at every scan you have made of it, oldest on the left. The scan you are comparing with and the one on screen are marked, with the stretch between them shaded. The sizes on the left are the chart's top and bottom; the dates under it are its first and last scan. It needs two scans to draw. A **filled** dot is a scan that is still kept whole: click it to compare with that scan. A hollow dot is one whose size is remembered but whose file is gone. Only the scan you click is read; the timeline itself never opens a scan file. A clicked dot is marked at once and a line says which scan is being read, as a large scan takes a few seconds to open.
+- **Where it went**: the few folders or files that grew the most. SpaceSharp follows each change down the tree for as long as one item, or a handful, explains it, and stops at the folder where it turns into many small changes. So you read "Temp, 4,312 new" and not "Users grew". Each item has **Show on map**.
+- **What left**: the same for what shrank or is gone. A gone item has no place on the map, so it has no button.
+- A line under each list says how much is left in smaller changes.
+- With a day or more of history, a last line says how long the free space lasts at the pace the timeline shows.
+
+Growth and shrinkage are followed apart. A folder where one file was deleted and another arrived is on both lists, each with its own amount.
+
+**Every change** switches to the table below. The map's **Show changes** command opens the table directly, at the folder you asked about.
 
 ## What the table shows
 
@@ -16,13 +31,15 @@ Three tags appear in the Folder column: **New** for files and folders that were 
 
 ## The header
 
-- **"C: compared with 13 hours ago"**, and under it a picker with the compared scan's time and method. The picker switches to the previous autosave of the drive, to any saved scan (Compare with a saved scan…), or to none (Stop comparing).
+- **"C: compared with 13 hours ago"**, and under it a picker with the compared scan's time and method. The picker switches to the previous autosave of the drive, to one of the older scans still kept of it (listed by date), to any saved scan (Compare with a saved scan…), or to none (Stop comparing).
 - The scanned bytes **then → now**.
 - One diverging bar for the totals: **−7.4 GB shrank · 1,180 gone** on the left, **+21.6 GB grew · 3,412 new** on the right.
 
 ## Filters and sorting
 
 <p align="center"><img src="images/changes-everything.png" width="900" alt="The Changes view showing every row, sorted by size now, with two folders open"></p>
+
+These belong to the table and are hidden on the summary.
 
 - **Changed** (the default) shows only rows whose size changed plus what is new or gone. **Everything** shows every row.
 - **Any size / Over 1 MB / 10 MB / 100 MB / 1 GB** hides changes smaller than that.

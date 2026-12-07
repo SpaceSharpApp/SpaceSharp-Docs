@@ -6,7 +6,7 @@
 
 ## Using SpaceSharp
 
-- [Getting started](Getting-Started): install, the first scan, the administrator prompt
+- [Getting started](Getting-Started): install, the administrator prompt, the first scan
 - [Reading the map](Reading-the-Map): what the frames, boxes, colors and shading mean
 - [Navigating](Navigating): zoom, pan, tabs, the path, the side panel
 - [The filter](The-Filter): plain words, the drawer, quick filters, Select matches
@@ -14,8 +14,9 @@
 - [Insights](Insights): the numbers behind the map, row by row, and Safe to clear
 - [Statistics](Statistics): the scan as a report: files by size, kind and age, the biggest extensions, the largest files and folders
 - [Duplicates and empty folders](Duplicates-and-Empty-Folders): files kept twice, folders with nothing in them
-- [Changes](Changes): what grew, shrank, appeared and disappeared since the last scan
+- [Changes](Changes): how much fuller the drive got, what is responsible, and every scan on a timeline
 - [Inspect](Inspect): one item in depth
+- [Notes](Notes): what you know about a folder, written on it, back after every scan
 - [Basket](Basket): collecting what you mean to delete before anything is deleted
 - [Cleaning up](Cleaning-Up): the Recycle Bin rule, what is protected, and deleting what Explorer cannot
 - [Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)

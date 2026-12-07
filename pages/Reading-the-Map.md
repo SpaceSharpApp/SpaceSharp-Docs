@@ -6,7 +6,7 @@ The map is a treemap: a rectangle for the whole scan, divided into rectangles fo
 
 - **Folders are frames** with a title bar: the name at the left and, if Settings › Treemap › Folders says so, the size and file count at the right. A bar too narrow for both keeps the name. Everything inside the frame is inside the folder.
 - **Files are boxes** inside their folder's frame, with the name and size when there is room.
-- **Small things are grouped.** Below a certain size the map draws one box labeled "312 files" instead of 312 slivers. Settings › Treemap › Layout › Density sets how early that happens.
+- **Small things are grouped.** Below a certain size the map draws one box labeled "312 files" instead of 312 slivers. Settings › Treemap › Layout › Density sets how early that happens. The same happens to leftovers: when one large folder leaves its small neighbors only a thin strip along the edge, they are drawn as one box, "7 more" with their size, which opens when you zoom in far enough to read what is in it.
 - **Single-folder chains** such as `Users › you › AppData › Local` are drawn as one frame with a combined title unless Settings › Map › Merge single-folder chains is off.
 
 ## Two styles

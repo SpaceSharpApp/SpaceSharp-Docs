@@ -2,11 +2,11 @@ Start with the [FAQ](FAQ) for the common "why" questions. This page is for thing
 
 ## The scan ran as a folder walk when I expected the fast scan
 
-The file-table scan needs an NTFS drive, a whole-drive scan and a yes to the administrator prompt. If all three were true and it still fell back, the status bar says why: a table the scanner could not follow safely, or the helper could not start. The folder walk gives the same result, slower. Report it with the status bar's message if it keeps happening on one drive.
+The file-table scan needs an NTFS drive, a whole-drive scan, a yes to the administrator prompt at startup, and Fast NTFS scan left on in Settings. If all four were true and it still fell back, the scanning card says why, usually a table the scanner could not follow safely. The folder walk gives the same result, slower. Report it with the status bar's message if it keeps happening on one drive.
 
 ## A folder shows as "access denied" or is missing
 
-The folder walk cannot read folders Windows protects (`System Volume Information`, other users' profiles, some `ProgramData` folders). A bar above the map lists them after the scan, with a button to restart as administrator, after which the walk can read them. The file-table scan sees everything regardless. Since 2.6 such a folder is marked unreadable rather than shown as empty, so the empty folder list never offers it.
+The folder walk cannot read folders Windows protects (`System Volume Information`, other users' profiles, some `ProgramData` folders). That happens when the app runs without administrator rights, because the prompt at startup was declined or it was started with `--no-elevate`. Start it again and say yes; the file-table scan sees everything. Since 2.6 such a folder is marked unreadable rather than shown as empty, so the empty folder list never offers it.
 
 ## Explorer crashes on a folder, and nothing can delete it
 

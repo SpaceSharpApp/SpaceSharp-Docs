@@ -21,7 +21,7 @@
 |---|---|---|
 | Check for updates on startup | Looks for a new release on GitHub a few seconds after start and offers to install it. Installed copies only; the portable exe does not update itself. | On |
 | Draw the map as the scan goes | During a folder walk the map fills in as folders are placed, and what is drawn becomes the finished map. Off keeps the last map until the new one is ready. File-table scans arrive whole either way. | On |
-| Moving boxes during a file-table scan | While the file table is read there is no map to draw, so plain gray boxes move in its place: they slide, split and fade, sideways in one beat and up or down in the next. Off shows a still background of faint dots instead. With Reduce motion on, the boxes are shown but do not move. | On |
+| Moving boxes during a file-table scan | While the file table is read there is no map to draw, so plain gray boxes fill its place like a map that is loading: they arrive one at a time at uneven intervals, slide and split, and each carries two gray bars where a name and a size would be. A box never goes away; there are only ever more of them. Off shows a still background of faint dots instead. With Reduce motion on, the boxes are shown but do not move. | On |
 | Scanning card | Where the progress card sits while a scan runs: bottom right, bottom left, top right, top left or center. Dragging the card to a corner or to the middle of the map during a scan changes this too. | Bottom right |
 | Keep saved scans for | Automatic saves older than this are deleted at startup: 7 days, 30 days, 3 months, 6 months, 1 year or forever. | 3 months |
 | Saved scans | How many automatic saves there are and what they take on disk. **Delete all saved scans** asks with a table of what goes, and closes a comparison whose scan went with them. | |
@@ -138,8 +138,7 @@ What the map measures and shows; how it looks is under Treemap.
 | Size measure | File size, or Size on disk (whole clusters, compressed size for compressed, sparse and cloud files, like Explorer's "Size on disk"). | File size |
 | Show free space | The unused space in a whole-drive scan as a block of its own: in Modern a quiet panel with a ring showing the free share, in Classic a gray block. Shortcut: G. | Off |
 | Merge single-folder chains | Draw folders that only contain one folder as one box with a combined title. | On |
-| Filter layout | Drawer over the map, or Rail under the path. | Drawer |
-| Show side panel | The drives and largest items panel. Shortcut: L. | On |
+| Show side panel | The drives and notes panel. Shortcut: L. | On |
 
 ## Scanning
 
@@ -150,7 +149,8 @@ Changes here take effect on the next scan (F5).
 | Setting | What it does | Default |
 |---|---|---|
 | Leave out | Names to skip, with everything inside them. Matched against file and folder names, not paths; `*` and `?` are wildcards. Suggestions are offered. | Empty |
+| Fast NTFS scan | Reads an NTFS drive's file table instead of walking its folders, so a whole drive takes seconds. Off, every scan is a folder walk. Windows only. | On |
 | Include hidden and system files | Off leaves out files and folders with the Hidden or System attribute, such as pagefile.sys. | On |
 | Count hard links once | Reads every file's link count so data with several names (WinSxS) is counted once, the way the file-table scan always does, so two scans of the same drive agree. Slower on large drives. | On |
 
-A scan's method and these three settings together decide whether two scans can be compared ([Changes](Changes#how-comparisons-happen)).
+A scan's method and the last three settings together decide whether two scans can be compared ([Changes](Changes#how-comparisons-happen)).

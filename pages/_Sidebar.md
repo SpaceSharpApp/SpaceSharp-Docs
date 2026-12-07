@@ -12,6 +12,7 @@
 - [Changes](Changes)
 - [Exporting](Exporting)
 - [Inspect](Inspect)
+- [Notes](Notes)
 - [Basket](Basket)
 - [Cleaning up](Cleaning-Up)
 - [Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)

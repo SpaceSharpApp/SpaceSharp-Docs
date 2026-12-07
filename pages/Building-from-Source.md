@@ -1,6 +1,6 @@
 ## What you need
 
-- The [.NET 10 SDK](https://dotnet.microsoft.com/download), on Windows, macOS or Linux.
+- The [.NET 11 SDK](https://dotnet.microsoft.com/download), on Windows, macOS or Linux.
 - An editor: JetBrains Rider or Visual Studio open `SpaceSharp.sln`; anything else works with the command line.
 - Git LFS, for the brand source files under `.github/branding` (`git lfs install` once).
 
@@ -15,13 +15,13 @@ dotnet test
 
 The tests are what the GitHub workflow runs on every push and pull request; it never builds release assets. They cover the layout, the tree, scanning, the saved-scan format and compare, the filter, Insights, the keyboard layouts, and the strings: a test fails when the code asks for a key `Strings.resx` lacks. [TESTS.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/TESTS.md) says what each test holds.
 
-On Windows the file-table scan and the Explorer entry work from a debug build like from a release; the fast scan starts a second copy of the debug exe elevated. On macOS and Linux the app runs with the folder walk and the platform's own trash.
+On Windows the file-table scan and the Explorer entry work from a debug build like from a release; `dotnet run` shows the administrator prompt and the app goes on in a second, elevated copy, so its console output is not in your terminal. Under a debugger, or with `--no-elevate`, it stays as it is and walks folders unless the IDE itself runs as administrator. On macOS and Linux the app runs with the folder walk and the platform's own trash.
 
 ## The three projects
 
 | Project | What it is |
 |---|---|
-| `SpaceSharp.Core` | Plain `net10.0`, no Avalonia, no Win32: the tree, the layout, scanning, saved scans and compare, the filter, Insights, settings, every string |
+| `SpaceSharp.Core` | Plain `net11.0`, no Avalonia, no Win32: the tree, the layout, scanning, saved scans and compare, the filter, Insights, settings, every string |
 | `SpaceSharp` | The app: Avalonia windows and controls, the Windows scanners, the shell, the updater |
 | `SpaceSharp.Tests` | xUnit, against Core and the app's platform-neutral parts |
 
@@ -59,4 +59,4 @@ If the app crashes at start after you renamed or added a control in XAML, delete
 
 ## Conventions
 
-File-scoped namespaces, braces on every body, `var` only where the type is apparent on the line, XML doc comments on every public member and every documented method complete (the compiler checks them: `GenerateDocumentationFile` is on, so a missing summary, a wrong parameter name or a broken cref is a build warning), terse conventional comments, the formatting in `.editorconfig`, which builds as warnings, American English in code, comments and UI text. [CODING_STANDARDS.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CODING_STANDARDS.md) has every rule with examples from the code, and [CONTRIBUTING.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CONTRIBUTING.md) says how to send a change.
+File-scoped namespaces, braces on every body, `var` only where the type is apparent on the line, XML doc comments on every public member and every documented method complete (the compiler checks them: `GenerateDocumentationFile` is on, so a missing summary, a wrong parameter name or a broken cref is a build warning), terse conventional comments, the formatting in `.editorconfig`, which builds as warnings, American English in code, comments and UI text. [CODING_STANDARDS.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CODING_STANDARDS.md) has every rule with examples from the code, and [CONTRIBUTING.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/.github/CONTRIBUTING.md) says how to send a change.

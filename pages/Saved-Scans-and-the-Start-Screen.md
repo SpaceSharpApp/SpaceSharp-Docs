@@ -2,7 +2,7 @@
 
 ## The start screen
 
-What you see when no scan is open. On the left, your drives; in the middle, before the first scan, a dashed slot where that scan will go, two sentences on what a scan is, and the three ways to start: scan the system drive now, scan a folder, open a saved scan. On Windows without administrator rights a card under it explains the file-table scan and offers the restart. Once you have scans:
+What you see when no scan is open. On the left, your drives; in the middle, before the first scan, a dashed slot where that scan will go, two sentences on what a scan is, and the three ways to start: scan the system drive now, scan a folder, open a saved scan. Once you have scans:
 
 - **Your last scan**, in a panel of its own: the drive's cube tile, whose small cube shows how full the drive is *now*, "Last scan · 13 hours ago", the drive letter and label, what was scanned, and two buttons: **Open the map** (instant, from the saved file) and **Scan again and compare**, which scans the drive the way that scan was made (file table or folder walk, hidden files, hard links and exclusions as they were then, whatever Settings say now) and opens [Changes](Changes) when it is done. Along the foot of the panel runs a strip of the drive: its largest top-level folders and files left to right by size, each in a color of its own with its name and size inside when there is room, and "Everything else" as one grey segment at the end. Hover a segment for its name and size. The items come from the scan file's header, so the strip is there before anything is loaded; for a scan saved by a version before 2.7 the file is read in the background and the strip appears a moment later.
 - A line under it when the drive has moved on: "The drive has filled 14 GB since this scan. Scan again to see where it went." in the warning color, or the quieter "The drive has 14 GB more free space than at this scan". It appears when the free space differs from the scan's by at least 1% of the drive and 500 MB.
@@ -40,11 +40,17 @@ Every finished scan is saved to `%LocalAppData%\SpaceSharp\scans`:
 |---|---|
 | `C.sharpmap` | The last scan of drive C: |
 | `C.prev.sharpmap` | The one before it, kept for comparison |
+| `older\C.20261206T080300Z.sharpmap` | An older scan of C:, named by the time it was made (UTC). Kept so the timeline in [Changes](Changes) can compare with it |
+| `C.history` | One line per scan of C: (time, used and free space, file count), for the timeline in [Changes](Changes). Text, a few kilobytes |
 | `folder-3F2A9C1B4E.sharpmap` | The last scan of a folder (the name is a hash of the path) |
 
 The next scan of the same place is compared with the saved one ([Changes](Changes)), then replaces it, and the old file becomes `.prev`. Opening a saved scan from the start screen is instant because the whole tree is in the file.
 
-Settings › Behavior › **Keep saved scans for** (7 days to forever) prunes automatic saves older than that when the app starts. **Delete all saved scans**, in the **Saved scans** row under it (which says how many there are and what they take on disk), first shows a table of what goes (each drive or folder with its label, when its saves were scanned, how many there are and what they take on disk) and afterward says how many went and how much was freed. The open map stays; if it was compared with one of the deleted scans, the comparison closes. Files you saved yourself are never touched by either.
+Settings › Behavior › **Keep saved scans for** (7 days to forever) prunes automatic saves older than that when the app starts. A drive's `.history` file and its older scans go when its saved scan does, whether it is pruned or deleted by hand in Settings.
+
+**How many older scans are kept.** Each new scan moves the one before the previous into `older`. That folder keeps the last two scans of each day for a week, then one scan a week for eight weeks, and deletes the rest, so one drive has at most 22 older scans. The size of a scan file depends on how many files the drive has; the **Saved scans** row in Settings shows what they take together.
+
+**Opening a saved scan** shows a card with a percentage, the files read so far, and about how long is left. **Cancel** stops the read and leaves the screen as it was. **Delete all saved scans**, in the **Saved scans** row under it (which says how many there are and what they take on disk), first shows a table of what goes (each drive or folder with its label, when its saves were scanned, how many there are and what they take on disk) and afterward says how many went and how much was freed. The open map stays; if it was compared with one of the deleted scans, the comparison closes. Files you saved yourself are never touched by either.
 
 To delete one saved scan, use the bin button beside it on the start screen, or right-click it and choose **Delete this saved scan**. The question names the drive or folder, when the scan was made and what it takes on disk, and says when the earlier scan kept for comparing goes with it. The files are deleted for good, not moved to the Recycle Bin; nothing on the scanned drive or folder is touched. If the open map was compared with the deleted scan, the comparison closes.
 

@@ -2,18 +2,10 @@
 
 **Insights** swaps the map for what you can do about it: space to free, copies to remove, things to fix. The numbers themselves are in [Statistics](Statistics). The Insights button in the toolbar opens it; **B** cycles Map, Tree, Insights, Statistics and Changes. Since 2.6 it is four tiles over a single column of rows that open one at a time, so the page can be read without opening anything, and every row is a click back to the map, zoomed or filtered to what the row was about.
 
-## The tiles at the top
+## One topic at a time
 
-| Tile | What it says |
-|---|---|
-| **Safe to clear** | What the places in the Safe to clear row add up to, and how much of it is ticked |
-| **Duplicates** | What deleting the extra copies would free, once you have searched for duplicates |
-| **Can be rebuilt** | `node_modules`, `.git` folders and build output: what a developer's tools make again |
-| **Untouched** | How much of the scan has not changed in a year. Once a scan is compared, this tile becomes **Since last scan**: the net change against the compared scan |
+The topics are listed down the left, each with its one number: Safe to clear 36.2 GB, Untouched for a year 142 GB, Games 118 GB and so on. Click a topic and the right side shows it in full: its number, a small bar, a line of facts, and everything it has found. One topic is always open, and the one you had open is remembered between runs. A topic with nothing to show (no games, no hard links, no long paths) is left out of the list.
 
-## The rows
-
-Every closed row shows the same four things: its name, one number, a small bar or sparkline, and three short facts. Click a row to open it; the row that was open closes. The open row is remembered between runs. A row with nothing to show (no games, no hard links, no long paths) is left out.
 
 **Safe to clear.** Places that are usually fine to empty, found by name only, largest first:
 
@@ -31,6 +23,8 @@ Every closed row shows the same four things: its name, one number, a small bar o
 
 Tick the rows you want gone and press **Recycle checked**; everything goes to the Recycle Bin after the usual confirmation. **Show** selects a row's places on the map and flashes them three times so you can find them, then leaves them selected so you can look first. Under the list, two bars show the drive **now** and **after**: the amber slice of the top bar is what the ticked places take up today, the lower bar is the drive without them. Tick and untick, and the bars follow.
 
+**Untouched for a year.** How much of the scan has not been changed for a year or more, the four age bands as a bar, and the largest such files; click one to see it on the map. **Show** filters the map to files older than a year.
+
 **Duplicates.** Until you search, a **Find duplicates…** button; afterward the sets found and what deleting the extra copies would free ([Duplicates and empty folders](Duplicates-and-Empty-Folders)).
 
 **Games.** Steam, Ubisoft, Epic, GOG, Xbox, EA and Riot libraries with their game counts and the biggest games.
@@ -47,12 +41,12 @@ Tick the rows you want gone and press **Recycle checked**; everything goes to th
 
 **Deep and long.** The deepest folder and every path over 260 characters. A folder nested inside itself is called out with how many times it repeats and a **Delete the repeats** button ([Cleaning up](Cleaning-Up#deleting-what-explorer-cannot)).
 
-**Since last scan.** Grew, shrank and new since the compared scan, and the biggest movers; **Open Changes** opens the [Changes](Changes) view for the whole story. Without a comparison the row is dim and offers **Compare with a saved scan…**.
+**Since last scan.** Grew, shrank and new since the compared scan, and the biggest movers; **Open Changes** opens the [Changes](Changes) view for the whole story. Without a comparison the topic is dim and offers **Compare with a saved scan…**.
 
-Under the rows, a line points to [Statistics](Statistics) for the breakdowns: file types, file ages, sizes, extensions and the largest files and folders. Insights holds what you can act on; Statistics holds the numbers.
+Under the open topic, a line points to [Statistics](Statistics) for the breakdowns: file types, file ages, sizes, extensions and the largest files and folders. Insights holds what you can act on; Statistics holds the numbers.
 
 ## Notes
 
 - Insights describes the whole scan; the filter only affects the map.
 - A scan whose drive is not present (a saved scan of an unplugged drive) shows the scanned bytes without the drive's free space.
-- The tiles go from four columns to two on a narrow window; the rows always take the full width.
+- In a narrow window the list of topics sits above the open topic, not beside it.

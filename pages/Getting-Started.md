@@ -29,9 +29,9 @@ scoop install spacesharp/spacesharp
 
 The start screen lists your drives on the left with how full each is, and the first time it says where your scan will go and what a scan is. Click a drive.
 
-For an NTFS drive, SpaceSharp asks for **administrator permission** through the normal Windows prompt. That is for the fast scan: reading the drive's file table means opening the drive itself rather than its folders, and Windows only lets administrators do that. A separate helper process reads the table, hands the result back, and exits; the window you use never runs elevated. A million files take a few seconds this way.
+When SpaceSharp starts, Windows asks for **administrator permission**. That is for the fast scan: reading a drive's file table means opening the drive itself rather than its folders, and Windows only lets administrators do that. With it, an NTFS drive of a million files takes a few seconds.
 
-Say **No** and nothing breaks: SpaceSharp walks the folders instead, which takes longer, and the map draws itself as it goes. Folders, external drives and non-NTFS drives always use the walk.
+Say **No** and nothing breaks: SpaceSharp starts as you and walks the folders instead, which takes longer, and the map draws itself as it goes. Folders, external drives and non-NTFS drives always use the walk.
 
 While a scan runs, a small card in the map's corner shows the stage, the file count, the current path and a clock (in tenths of a second for the first minute). **Stop** on the card, or **Esc**, stops the scan and takes you back to the start page: what was read so far is dropped (it was only in memory, nothing is written until a scan finishes), and the scans you saved earlier are still in the recent list. The card can be dragged: the map divides into four quarters, the one the pointer is in lights up with an outline of where the card will sit, and the card stays in that corner when you let go. Dropped outside the map, it goes back to where it was.
 
@@ -43,6 +43,6 @@ The scan is saved automatically, so next time the start screen offers it with on
 
 ## Updating
 
-<p align="center"><img src="images/shot-update.png" width="900" alt="The update prompt with What's new"></p>
+<p align="center"><img src="images/shot-update.png" width="900" alt="The update prompt: the icon, the name, the version that is ready and Install and restart"></p>
 
-Installed copies check GitHub for a new release a few seconds after they start (Settings › Behavior › Check for updates on startup) and offer **Install and restart**. The portable exe does not update itself; download the new one. The update prompt shows the changelog for every version you skipped.
+Installed copies check GitHub for a new release a few seconds after they start (Settings › Behavior › Check for updates on startup) and offer **Install and restart**. The portable exe does not update itself; download the new one. The prompt names the version that is ready and has one button; **What's new** under it shows the changelog for every version you skipped, and **Remind me later** closes it until the next start.

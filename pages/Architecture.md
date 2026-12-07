@@ -1,4 +1,4 @@
-Two projects and a line between them. `SpaceSharp.Core` targets plain `net10.0` and cannot reference Avalonia, Velopack or Win32 (the compiler enforces it: none of them exist for that target). `SpaceSharp` is the app on top. The rule when adding code: if it would work the same on every platform, it goes in Core; anything that draws, opens a window, talks to the shell, the trash, the registry or the NTFS file table stays in the app.
+Two projects and a line between them. `SpaceSharp.Core` targets plain `net11.0` and cannot reference Avalonia, Velopack or Win32 (the compiler enforces it: none of them exist for that target). `SpaceSharp` is the app on top. The rule when adding code: if it would work the same on every platform, it goes in Core; anything that draws, opens a window, talks to the shell, the trash, the registry or the NTFS file table stays in the app.
 
 ## The pieces
 
@@ -11,18 +11,18 @@ scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─�
   │              ├──▶ ScanCompare (baselines + gone items)
   │              ├──▶ Achievements (the store and the judging)
   │              └──▶ ScanFile (.sharpmap save and load)
-  └── FolderWalker (every platform) / MftScanner + ElevatedScan (Windows, NTFS)
+  └── FolderWalker (every platform) / MftScanner (Windows, NTFS)
 ```
 
 **The tree** (`Core/Models/FsNode.cs`). One node per file and folder: name, kind, size, size on disk, file count, last write time, attributes, and after a comparison the baseline sizes. Folders sum their children once in `FinishDirectory`. Memory matters at a million nodes, so fields are compact and the free-space box is a node like any other.
 
-**Scanning.** `FolderWalker` is the System.IO scan every platform has, parallel, with exclusions and hard-link detection behind `IPlatformFiles`. On Windows a whole NTFS drive goes through `MftScanner`, which reads the master file table as one stream, verifies every record, and builds the tree from it; `ElevatedScan` runs it in a second elevated copy of the exe and streams the tree back over a pipe. While a walk runs, `LiveTree` keeps a thread-safe ledger of finished folders and stand-ins so the map can draw itself; files read below its depth limit are counted into the stand-in at the limit, so every folder has its size so far and the map keeps its order when the walk ends. Given an earlier scan as a guide, a folder still being walked takes its size from then, so a rescan starts out close to the finished map.
+**Scanning.** `FolderWalker` is the System.IO scan every platform has, parallel, with exclusions and hard-link detection behind `IPlatformFiles`. On Windows a whole NTFS drive goes through `MftScanner`, which reads the master file table as one stream, verifies every record, and builds the tree from it; The app runs as administrator on Windows, which is what lets it open the volume; `Program.Main` starts it again with those rights when it was started without them. While a walk runs, `LiveTree` keeps a thread-safe ledger of finished folders and stand-ins so the map can draw itself; files read below its depth limit are counted into the stand-in at the limit, so every folder has its size so far and the map keeps its order when the walk ends. Given an earlier scan as a guide, a folder still being walked takes its size from then, so a rescan starts out close to the finished map.
 
 **Layout** (`Core/Layout/Squarify.cs`, `Grouping.cs`). The squarified treemap algorithm (Bruls, Huizing and van Wijk) on a UI-free `LayoutRect`. `Grouping` decides which small children become one "312 files" box according to Density.
 
 **Rendering and zoom** (`Controls/TreemapControl*.cs`). One custom Avalonia control in six partial files (fields, camera, layout, render, input, live). It draws every box itself in two render passes rather than creating a control per box, which is why tens of thousands of boxes stay fast. Zoom re-lays out the visible folder rather than scaling a picture; the camera animates between layouts, and the live map draws each snapshot in one step, with no animation between them.
 
-**Filter** (`Core/Services/FileFilter.cs`, `Views/Filter/`). Text is parsed into a `FilterSpec`; the tree is evaluated once per change and a folder stays lit when anything inside it matches. The drawer and the rail both write the same text.
+**Filter** (`Core/Services/FileFilter.cs`, `Views/Filter/`). Text is parsed into a `FilterSpec`; the tree is evaluated once per change and a folder stays lit when anything inside it matches. The drawer writes the same text.
 
 **Statistics** (`Core/Services/Statistics.cs`, `Views/Statistics/`). One tested pass over a folder: files per size class (one per doubling) split by kind, kinds, ages, the biggest extensions, slack, tiny and zero-byte files, empty folders, untouched files; with a comparison, the previous figures per class and extension from each file's baseline size and the gone files. The window draws it as cards and sends every click to the map as a filter.
 

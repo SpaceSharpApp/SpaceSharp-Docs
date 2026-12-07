@@ -44,7 +44,7 @@ The Settings reference, Keyboard shortcuts, Command line, Palettes and looks and
 | `shading-sheen.png`, `shading-edges.png`, `shading-pillow.png`, `shading-layers.png`, `shading-sidelight.png`, `shading-off.png` | `wiki-shading-sheen`, `-edges`, `-pillow`, `-layers`, `-sidelight`, `-off` | the five shading looks at the settings they ship with, and the flat map |
 | `zoomed.png` | `wiki-zoomed` | the map zoomed three folders down |
 | `free-space.png`, `physical.png`, `classic.png` | `wiki-free-space`, `wiki-physical`, `wiki-classic` | the free-space panel, the Physical map, the Classic style |
-| `filter-rail.png`, `filtered.png` | `wiki-rail`, `wiki-filtered` | the rail layout; a filtered map without the drawer |
+| `filtered.png` | `wiki-filtered` | a filtered map without the drawer |
 | `palette-picker.png`, `palettes.png`, `palette-editor.png` | `wiki-palette-picker`, `wiki-palettes`, `wiki-palette-editor` | the picker open; the sheet of all 24 palettes (drawn by the app, not a window capture); the palette editor |
 | `shortcuts.png` | `wiki-shortcuts` | the Shortcuts window |
 | `shot-statistics.png` | `statistics` | the Statistics view of the pretend drive |
