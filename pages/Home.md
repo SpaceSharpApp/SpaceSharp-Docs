@@ -15,6 +15,8 @@
 - [Statistics](Statistics): the scan as a report: files by size, kind and age, the biggest extensions, the largest files and folders
 - [Duplicates and empty folders](Duplicates-and-Empty-Folders): files kept twice, folders with nothing in them
 - [Changes](Changes): how much fuller the drive got, what is responsible, and every scan on a timeline
+- [Exporting](Exporting): a table of files and folders as CSV or TSV
+- [Drive report](Drive-Report): a PDF about the drive to print or pass on
 - [Inspect](Inspect): one item in depth
 - [Notes](Notes): what you know about a folder, written on it, back after every scan
 - [Basket](Basket): collecting what you mean to delete before anything is deleted
@@ -46,11 +48,9 @@
 
 ## New in the latest release
 
-- **A basket**: collect what you mean to delete, look it over with its total, and only then send it to the Recycle Bin or delete it for good ([Basket](Basket)).
-- **System files are protected**: what the operating system needs cannot be deleted from anywhere in the app ([Cleaning up](Cleaning-Up)).
-- **Tabs**: several scans open at once, each with its own zoom, filter and basket, and a side panel that opens saved scans without scanning again ([Navigating](Navigating)).
-- **Saved scans are `.sharpmap` files** with an icon of their own; the older `.sscan` files still open ([Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)).
-- **An extension for Visual Studio Code** that comes with the app ([Visual Studio Code](VS-Code)).
-- **New default palettes**, Canyon on the dark theme and Earth on the light one ([Palettes and looks](Palettes-and-Looks)).
+- **A drive report**: a PDF about the scan to print or pass on, with the map, the largest folders and files, what could be cleared and your notes ([Drive report](Drive-Report)).
+- **Its own icons**: SpaceSharp has an icon set drawn for it, in three tones with one amber detail. The Lucide icons are still there in Settings › Appearance ([Settings reference](Settings-Reference#appearance)).
+- **A redesigned title bar**, and a window that remembers where it stood and opens maximized on smaller screens ([Navigating](Navigating#the-title-bar)).
+- **A new achievement toast**, drawn as an entry from the journal, and a new achievement, Old Flame ([Achievements](Achievements)).
 
 Every release is in the [changelog](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CHANGELOG.md).

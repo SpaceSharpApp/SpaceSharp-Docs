@@ -39,6 +39,7 @@
 | Setting | What it does | Default |
 |---|---|---|
 | Theme | Match Windows, Light or Dark. The theme button in the toolbar toggles it too. A fourth choice, Gold, appears once every achievement is unlocked: a dark, gilt look with its own map palette. | Match Windows |
+| Icons | SpaceSharp is the app's own set, drawn in three tones with one amber detail. Lucide is the set the app used before. The change shows at once. | SpaceSharp |
 | Dark look | The window, panel and menu colors in the dark theme: Graphite, Slate, Mocha, Midnight, GitHub Dark or Carbon. | Graphite |
 | Light look | The same for the light theme: Paper, Linen, Mist, Sand, GitHub Light or Snow. | Paper |
 | Dim behind windows | How much the map darkens behind Settings, Inspect, About and the update prompt; 0 turns it off. | 45% |

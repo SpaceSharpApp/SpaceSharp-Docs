@@ -61,7 +61,13 @@ Up one folder, Show whole map and Close the scan left the menu; the toolbar, Bac
 
 ## The title bar
 
-SpaceSharp draws its own title bar on every window: the logo, the window's title, and Minimize, Maximize and Close in the app's own icons. It behaves like the one Windows draws. Drag it to move the window or snap it to a screen edge, double-click it to maximize, and resize from the window's edges. A dialog has Close alone.
+SpaceSharp draws its own title bar on every window. The main window's is in the toolbar's color, so the two read as the window's head: the logo and the SpaceSharp name, the folder the map shows, the version at the far end, and Minimize, Maximize and Close as small rounded squares. Every other window has a quieter bar in its own color, with the logo and the title centered, fainter while the window is behind another. It behaves like the one Windows draws. Drag it to move the window or snap it to a screen edge, double-click it to maximize, and resize from the window's edges. A dialog has Close alone.
+
+## The window's size and place
+
+The main window remembers its size, its position and whether it was maximized, and opens the same way next time. A position on a screen that has since been unplugged is not used, so the window is never out of sight. On a screen without room for the default 1920 x 1080 window, such as a 1080p screen or most laptops, it opens maximized the first time.
+
+When the window is narrow, the toolbar gives way before anything is cut off: first the zoom buttons go, which the mouse wheel and the plus and minus keys stand in for, and then the words on Scan folder.
 
 ## The status bar
 

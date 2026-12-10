@@ -2,6 +2,8 @@
 
 Right-click › More › **Export…** on the map, or **Export…** in the Changes view, opens one window that writes a table of files and folders as CSV or TSV, or puts it on the clipboard.
 
+For a PDF to read or print, see [Drive report](Drive-Report).
+
 ## What goes in
 
 The picker at the top right chooses the rows:

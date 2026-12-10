@@ -7,7 +7,7 @@ The text and pictures of [docs.spacesharp.app](https://docs.spacesharp.app/), th
 ```
 pages/            one Markdown file per page, plus _Sidebar.md (the navigation) and _Footer.md (the version line)
 pages/images/     the screenshots the pages show
-tools/            docs.py, which builds the site from the pages, and the logo it puts in the header
+tools/            docs.py, which builds the site from the pages, the site's style.css, and the logo it puts in the header
 CONTRIBUTING.md   the writing rules, the list of pictures and what to do when a release ships
 ```
 
@@ -29,7 +29,7 @@ Before a larger change, read [CONTRIBUTING.md](CONTRIBUTING.md). The short versi
 python tools/docs.py pages <site folder> <version> <date> tools/docs-brand.html
 ```
 
-- `<site folder>` is a copy of the site as it is on the server. The builder writes the pages, `search.json` and `sitemap.xml` into it and leaves `style.css`, `app.js` and the icons alone. Pictures are copied from `pages/images` only where the site does not have them yet.
+- `<site folder>` is a copy of the site as it is on the server. The builder writes the pages, `search.json`, `sitemap.xml` and `style.css` (from `tools/style.css`) into it and leaves `app.js` and the icons alone. Pictures are copied from `pages/images` only where the site does not have them yet.
 - `<version>` is the SpaceSharp version the pages describe, such as `3.0.0`.
 - `<date>` is today's date, such as `2026-12-03`. It goes into the sitemap.
 

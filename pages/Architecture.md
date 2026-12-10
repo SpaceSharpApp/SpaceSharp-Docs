@@ -32,6 +32,10 @@ scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─�
 
 **Achievements** (`Core/Services/Achievements.cs`, `MainWindow.Achievements.cs`, `AchievementsWindow.cs`). An enum, a small JSON store with an `Unlocked` event, and judging functions fed with `ScanFacts` after a scan and with the comparison after a compare; the window shows the toast queue and the list. The mock PC uses an in-memory store.
 
+**Drive report** (`Core/Services/DriveReportBuilder.cs`, `DriveReportLayout.cs`, `ReportWindow.cs`, `MainWindow.Report.cs`). The report is gathered and laid out in Core as a list of rectangles and lines of text, which the tests check without a drawing surface. The app only replays that list into a PDF with Skia, which Avalonia already brings, so the report adds no package.
+
+**Icons** (`Core/Util/FacetIcons.cs`, `Controls/Icon.cs`, `Controls/IconSet.cs`). The app's own set is data generated from SVG files: each icon is a few layers in one of three tones, main, quiet and accent. The `Icon` control looks its drawing up by the Lucide glyph it was given, so call sites are the same for both sets, and Settings switches between them without a restart.
+
 **Changes** (`Core/Services/ScanCompare.cs`, `Views/Changes/`). `ScanCompare.Apply` walks two trees matching names within each folder, writes baseline sizes onto the current nodes and returns a `ScanComparison` holding what is gone per folder. The view is a virtualized table over that.
 
 **Saved scans** (`Core/Services/ScanFile.cs`). A gzip-compressed binary of the tree with a header (root, time, method, free space). Autosaves live per root, with a `.prev` copy for comparison.
@@ -52,7 +56,7 @@ scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─�
 | A cleanup pattern | `CachePatterns` in `DriveInsights.cs` and a `Cleanup_` string pair |
 | An Insights row | A `Build…Row` method in `Views/Insights/` called from `BuildRows`, its facts computed in `ExtraInsights` with a test, and `Insights_Row…` strings |
 | An achievement | A value in the `Achievement` enum, `Ach_<Id>_Name` and `_Hint` strings (a test checks every value has them), and a judging line in `Achievements` |
-| An icon | A line in `tools/make-icons.py`'s table (Lucide), which regenerates `Themes/Icons.axaml` |
+| An icon | An SVG in `.github/branding/icons` (24 x 24, the three tones, 2 unit strokes), then `python tools/make-facet-icons.py`, which regenerates `Core/Util/FacetIcons.Data.cs`. The Lucide set that stays as the option is a line in `tools/make-icons.py`'s table, which regenerates `Themes/Icons.axaml`; an icon needs both |
 | A translation | One more `Strings.<culture>.resx` with a `Meta_MachineTranslated` entry; it appears in the language list on its own ([Translating](Translating)) |
 
 [DEVELOPING.md](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/DEVELOPING.md) in the repository goes deeper on each of these and is kept in step with the code.

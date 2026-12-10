@@ -47,6 +47,7 @@ About › **Keyboard shortcuts** (or F1 › Shortcuts) draws this list on your o
 |---|---|
 | Ctrl+S | Save the scan to a file |
 | Ctrl+O | Open a saved scan |
+| Ctrl+P | Drive report: the scan as a PDF ([Drive report](Drive-Report)) |
 | Ctrl+, | Settings |
 | T | Achievements |
 | F1 | About, with the shortcuts window and the crash logs |

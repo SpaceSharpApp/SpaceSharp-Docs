@@ -56,5 +56,6 @@ The Settings reference, Keyboard shortcuts, Command line, Palettes and looks and
 | `achievements.png`, `achievement-toast.png` | `wiki-achievements`, `wiki-achievement-toast` | the Achievements window; a toast over the map |
 | `empty-folders.png`, `duplicates.png` | `wiki-empty-folders`, `wiki-duplicates` | the two windows behind the Small and empty and Duplicates rows |
 | `export.png` | `wiki-export` | the Export window on Program Files |
+| `drive-report.png` | `wiki-report` | the Drive report window on the pretend drive |
 | `settings-*.png` | `wiki-settings-*` | one per Settings page |
 | `rtl.png` | `wiki-rtl` | the window in Arabic, mirrored (the script passes `--lang ar`) |

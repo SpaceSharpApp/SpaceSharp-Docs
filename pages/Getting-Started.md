@@ -14,6 +14,20 @@ All of them are on the [latest release](https://github.com/SpaceSharpApp/SpaceSh
 
 `SHA256SUMS.txt` on the release page lists the hash of every file.
 
+### From the Microsoft Store
+
+SpaceSharp is in the [Microsoft Store](https://apps.microsoft.com/store/detail/XP9CLLDPH5S92G). It is the same app, installed from the Store app on your PC.
+
+### From Chocolatey
+
+**Chocolatey** installs the MSI. Run it from a terminal opened as administrator:
+
+```powershell
+choco install spacesharp
+```
+
+`choco upgrade spacesharp` brings in a new version once its package is approved, and the app also updates itself.
+
 ### From Scoop
 
 **Scoop** installs the portable exe for 64-bit or 32-bit Windows, and `scoop update spacesharp` brings in new versions:

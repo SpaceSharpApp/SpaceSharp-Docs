@@ -11,6 +11,7 @@
 - [Duplicates and empty folders](Duplicates-and-Empty-Folders)
 - [Changes](Changes)
 - [Exporting](Exporting)
+- [Drive report](Drive-Report)
 - [Inspect](Inspect)
 - [Notes](Notes)
 - [Basket](Basket)

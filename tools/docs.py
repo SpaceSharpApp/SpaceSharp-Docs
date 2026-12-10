@@ -2,8 +2,11 @@
 """Builds docs.spacesharp.app from the pages: python3 docs.py <pages folder> <site folder> <version> <date> [brand.html]
 
 Writes one folder with an index.html per page, the front page, 404.html, search.json and sitemap.xml.
-style.css, app.js, the icons and images/ are kept by hand and are not touched, except that images/ gets
-the pictures of the pages' images/ that it does not have yet.
+app.js, the icons and images/ are kept by hand and are not touched, except that images/ gets the pictures of
+the pages' images/ that it does not have yet. style.css is kept beside this script and copied into the site.
+
+The look is the map's: every section of a page is a folder frame with its heading in a colored title bar, the
+sidebar's groups carry a color each, and a strip of the palette runs under the header.
 """
 import html, json, os, re, shutil, sys
 import markdown
@@ -27,14 +30,14 @@ HEAD = """<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://docs.spacesharp.app/icon-512.png">
-<meta name="theme-color" content="#0B0E13">
+<meta name="theme-color" content="#0D1117">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -56,6 +59,7 @@ HEAD = """<!doctype html>
     <a href="https://spacesharp.app/">spacesharp.app</a>
   </nav>
 </header>
+<div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="page">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="Pages">
@@ -81,6 +85,25 @@ HEAD = """<!doctype html>
 </body>
 </html>
 """
+
+
+FRAME_COLORS = 6   # the title bar colors a page's sections cycle through, f1 to f6 in style.css
+
+
+def frames(body):
+    """Wraps every section of a page, a second-level heading and what follows it, in a folder frame."""
+    parts = re.split(r'(?=<h2 id=")', body)
+    # The first paragraph of text is the page's lead; a picture's own paragraph, which is centered, is not.
+    intro = re.sub(r"<p>", '<p class="lead">', parts[0], count=1)
+    out = [intro.rstrip("\n")] if intro.strip() else []
+    sections = []
+    for number, part in enumerate(parts[1:]):
+        heading, rest = re.match(r"(<h2 .*?</h2>)(.*)", part, re.S).groups()
+        sections.append('<section class="frame f' + str(number % FRAME_COLORS + 1) + '">\n<div class="frame-bar">' + heading
+                        + '</div>\n<div class="frame-body">\n' + rest.strip("\n") + "\n</div>\n</section>")
+    if sections:
+        out.append('<div class="frames">\n' + "\n".join(sections) + "\n</div>")
+    return "\n".join(out)
 
 
 def esc(text):
@@ -150,13 +173,22 @@ def main():
     footer = links(re.sub(r"^<p>|</p>$", "", render(open(os.path.join(source, "_Footer.md"), encoding="utf-8").read().strip())))
     footer = re.sub(r"<strong>[\d.]+</strong>", "<strong>" + version + "</strong>", footer)
 
+    # Each group of the sidebar has a color, g1 to g3 in style.css; pages outside a group take the first.
+    groups = []
+    for page in pages:
+        if page["group"] and page["group"] not in groups:
+            groups.append(page["group"])
+
+    def color_of(page):
+        return "g" + str(groups.index(page["group"]) % 3 + 1 if page["group"] else 1)
+
     def nav(current):
         rows, group = [], None
         for page in pages:
             if page["group"] != group and page["group"]:
-                rows.append('<div class="nav-group">' + esc(page["group"]) + "</div>")
+                rows.append('<div class="nav-group ' + color_of(page) + '">' + esc(page["group"]) + "</div>")
             group = page["group"]
-            mark = ' class="current" aria-current="page"' if page["name"] == current else ""
+            mark = ' class="current ' + color_of(page) + '" aria-current="page"' if page["name"] == current else ""
             rows.append('<a href="' + slug_of(page["name"]) + '"' + mark + ">" + esc(page["label"]) + "</a>")
         return "\n".join(rows)
 
@@ -179,9 +211,11 @@ def main():
                 heads.append((identity, plain(match.group(2))))
             return "<h" + match.group(1) + ' id="' + identity + '">' + match.group(2) + "</h" + match.group(1) + ">"
         body = re.sub(r"<h([2-4])>(.*?)</h\1>", with_id, body).rstrip("\n")
+        text_only = plain(body)
+        body = frames(body)
 
         home = name == "Home"
-        desc = esc(shorten(plain(body), LIMIT))
+        desc = esc(shorten(text_only, LIMIT))
         toc = ""
         if heads:
             toc = '<div class="toc"><div class="toc-title">On this page</div>' + "".join(
@@ -192,13 +226,13 @@ def main():
               title="SpaceSharp docs" if home else esc(page["label"]) + " · SpaceSharp docs",
               og="SpaceSharp docs" if home else esc(page["label"]),
               desc=desc, url=SITE + slug_of(name), nav=nav(name),
-              crumbs="" if home else '<div class="crumbs">' + esc(page["group"]) + "</div>",
+              crumbs="" if home else '<div class="crumbs ' + color_of(page) + '">' + esc(page["group"]) + "</div>",
               h1="" if home else "<h1>" + esc(page["label"]) + "</h1>",
               body=body, toc=toc,
               prev='<a class="pager prev" href="' + slug_of(before["name"]) + '">← ' + esc(before["label"]) + "</a>" if before else "<span></span>",
               next='<a class="pager next" href="' + slug_of(after["name"]) + '">' + esc(after["label"]) + " →</a>" if after else "<span></span>",
               edit=DOCS_REPO + "/edit/main/pages/" + name + ".md")
-        search.append({"title": "Home" if home else page["label"], "url": slug_of(name), "text": plain(body)})
+        search.append({"title": "Home" if home else page["label"], "url": slug_of(name), "text": text_only})
 
     write(os.path.join(site, "404.html"), title="Not found · SpaceSharp docs", og="Not found",
           desc="There is nothing at this address.", url=SITE + "/404.html", nav=nav(None), crumbs="",
@@ -214,6 +248,8 @@ def main():
         for entry in search:
             file.write("  <url><loc>" + SITE + entry["url"] + "</loc><lastmod>" + date + "</lastmod></url>\n")
         file.write("</urlset>\n")
+
+    shutil.copy2(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css"), os.path.join(site, "style.css"))
 
     pictures = os.path.join(source, "images")
     os.makedirs(os.path.join(site, "images"), exist_ok=True)
